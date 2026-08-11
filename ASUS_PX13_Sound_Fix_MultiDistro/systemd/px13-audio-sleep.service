@@ -1,0 +1,10 @@
+[Unit]
+Description=PX13 Safe TAS2783 Audio Fix After Resume
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/px13-audio-modprobe.sh
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
